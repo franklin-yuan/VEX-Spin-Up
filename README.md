@@ -29,7 +29,9 @@ Embedded C++ autonomous firmware for a 2022–23 VEX Robotics Competition robot,
 * Uses 3 unpowered tracking wheels (2 parallel, 1 lateral) to prevent drive-wheel slip from corrupting position estimates.
 * Fuses wheel-derived heading with the IMU every 30 ms to reduce drift.
 
-<img src="https://3510336827-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M7yGVyBrcpSR8SDSikj%2Fuploads%2FvQqhg7ouMxRUjkQ9btkT%2Fodom%201%20invert.png?alt=media&amp;token=6107b3c8-dd2a-45b4-b8e0-c0f3e4dc23a3" width="360" alt="Tracking wheel layout">
+<img src="https://lemlib.readthedocs.io/en/v0.5.1/_images/tracking_wheel_distance.png" width="360" alt="Two parallel tracking wheels and a lateral tracking wheel relative to the tracking centre">
+
+Tracking wheel layout from [LemLib](https://lemlib.readthedocs.io/en/v0.5.1/tutorials/2_configuration.html). Dimensions are illustrative.
 
 ```cpp
 dtheta = (dR - dL) / (d1 + d2);
@@ -43,6 +45,8 @@ dx = (dR + dL) / 2.0;
 * **External tooling:** Routes are drawn in [Path Generator](https://github.com/franklin-yuan/path-generator) and exported to [`path.cpp`](https://github.com/franklin-yuan/VEX-Spin-Up/blob/main/Robot/src/path.cpp#L4).
 
 <img src="https://drive.google.com/uc?export=view&amp;id=1jmdqr-PTy_d3cYwSzLCHyDsnREXv7anS" width="400" alt="Pure Pursuit geometry">
+
+Diagram from [Basic Pure Pursuit](https://wiki.purduesigbots.com/software/control-algorithms/basic-pure-pursuit) by Sarah Xiang, Purdue SIGBots Wiki.
 
 ```cpp
 double l = v * (2 + pp::signedCurv * pp::robotWidth) / 2;
